@@ -6,7 +6,7 @@
 
 pkgname=iio-sensor-proxy
 pkgver=3.9
-pkgrel=1
+pkgrel=2
 pkgdesc='IIO accelerometer sensor to input device proxy'
 arch=('x86_64')
 url='https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/'
@@ -23,8 +23,14 @@ checkdepends=(python-dbusmock
               python-gobject
               python-psutil
               umockdev)
-source=(git+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy#tag=$pkgver)
-sha512sums=('6667d70fd01285f9b48fa2dfc829e3186773457c4430f8373a8e0b4e25b0f31ee2780a3766206a13bcfb2721ce10978713b8bf61c844da027c444a754f910473')
+source=(git+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy#tag=$pkgver
+        prefer-accelerometer-polling.patch)
+sha512sums=('6667d70fd01285f9b48fa2dfc829e3186773457c4430f8373a8e0b4e25b0f31ee2780a3766206a13bcfb2721ce10978713b8bf61c844da027c444a754f910473'
+            'c8bb7c8810835c36882c8419106fae72edf4f8fe716c52636f9ed725047cf9d67af230aa1180a5efced0d1c52227d6458c7f5e84dabb5156e7adff46458227ba')
+
+prepare() {
+  patch -d "$pkgname" -Np1 -i "$srcdir/prefer-accelerometer-polling.patch"
+}
 
 build() {
   arch-meson build $pkgname \

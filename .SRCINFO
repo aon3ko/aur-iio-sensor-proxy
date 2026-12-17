@@ -1,7 +1,7 @@
 pkgbase = iio-sensor-proxy
 	pkgdesc = IIO accelerometer sensor to input device proxy
 	pkgver = 3.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/
 	arch = x86_64
 	license = GPL-3.0-only
@@ -18,6 +18,8 @@ pkgbase = iio-sensor-proxy
 	depends = libssc
 	depends = polkit
 	source = git+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy#tag=3.9
+	source = prefer-accelerometer-polling.patch
 	sha512sums = 6667d70fd01285f9b48fa2dfc829e3186773457c4430f8373a8e0b4e25b0f31ee2780a3766206a13bcfb2721ce10978713b8bf61c844da027c444a754f910473
+	sha512sums = c8bb7c8810835c36882c8419106fae72edf4f8fe716c52636f9ed725047cf9d67af230aa1180a5efced0d1c52227d6458c7f5e84dabb5156e7adff46458227ba
 
 pkgname = iio-sensor-proxy

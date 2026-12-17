@@ -1,0 +1,10 @@
+Prefer direct sysfs polling on accelerometers that support both modes.
+Some HID sensors stop delivering buffered samples after suspend.
+
+--- a/src/iio-sensor-proxy.c
++++ b/src/iio-sensor-proxy.c
+@@ -70,4 +70,3 @@
+ static const SensorDriver * const drivers[] = {
+-	&iio_buffer_accel,
+ 	&iio_poll_accel,
+ 	&input_accel,
